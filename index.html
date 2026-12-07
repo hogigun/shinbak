@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신박쇼핑 | 영상 속 제품 모음</title>
+<meta name="description" content="신박쇼핑 쇼츠에 나온 신박한 제품 링크 모음">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/profile.jpg">
+<style>
+  :root{--yellow:#FFD23F;--yellow2:#FFC21A;--red:#E8282B;--black:#161616;--green:#39FF14;--gray:#E6E6E6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#F4F4F4;color:var(--black);-webkit-text-size-adjust:100%}
+  .wrap{max-width:520px;margin:0 auto;min-height:100vh;background:#F4F4F4}
+  header{background:repeating-conic-gradient(from 0deg at 50% 120%,var(--yellow) 0 6deg,var(--yellow2) 6deg 12deg);padding:22px 18px 18px;text-align:center;border-bottom:4px solid var(--black)}
+  header img{width:84px;height:84px;border-radius:50%;border:3px solid var(--black);background:#fff;display:block;margin:0 auto 10px}
+  header h1{font-size:26px;font-weight:900;letter-spacing:-1px;color:#fff;-webkit-text-stroke:1.2px var(--black);text-shadow:3px 3px 0 var(--red)}
+  header p{margin-top:6px;font-size:14px;font-weight:700}
+  .ad{background:var(--black);color:#fff;font-size:12px;line-height:1.5;padding:10px 16px;text-align:center}
+  .search{position:sticky;top:0;z-index:5;background:#F4F4F4;padding:12px 14px 8px}
+  .search input{width:100%;font-size:16px;padding:12px 14px;border:2.5px solid var(--black);border-radius:12px;background:#fff;outline:none}
+  .search input:focus{border-color:var(--red)}
+  .hint{font-size:12px;color:#666;padding:2px 4px 0}
+  main{padding:6px 14px 24px;display:flex;flex-direction:column;gap:14px}
+  .card{display:block;text-decoration:none;color:inherit;background:var(--black);border-radius:16px;overflow:hidden;border:2.5px solid var(--black);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+  .card:active{transform:translateY(2px);box-shadow:none}
+  .head{padding:12px 14px 10px;position:relative}
+  .no{position:absolute;top:10px;right:12px;background:var(--red);color:#fff;font-size:13px;font-weight:900;padding:3px 9px;border-radius:999px}
+  .top{color:#fff;font-size:15px;font-weight:800;padding-right:52px}
+  .big{color:var(--green);font-size:23px;font-weight:900;letter-spacing:-.5px;margin-top:2px}
+  .photo{display:block;width:100%;aspect-ratio:480/368;object-fit:cover;background:#333}
+  .foot{background:#fff;padding:11px 14px 13px}
+  .name{font-size:14px;font-weight:700;line-height:1.4}
+  .sub{font-size:12px;color:#777;margin-top:3px}
+  .btn{margin-top:10px;display:block;text-align:center;background:var(--yellow);border:2.5px solid var(--black);border-radius:10px;padding:11px;font-size:16px;font-weight:900}
+  .empty{display:none;text-align:center;padding:30px 0;color:#777;font-size:14px}
+  footer{padding:18px 16px 34px;font-size:11.5px;color:#777;line-height:1.6;text-align:center}
+  footer a{color:#555}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/profile.jpg" alt="신박쇼핑">
+    <h1>신박쇼핑 제품 모음</h1>
+    <p>영상 속 신박템, 여기서 바로 찾으세요 👇</p>
+  </header>
+  <div class="ad">이 페이지는 쿠팡 파트너스 활동의 일환으로,<br>이에 따른 일정액의 수수료를 제공받습니다.</div>
+  <div class="search">
+    <input id="q" type="search" inputmode="search" placeholder="영상 번호나 썸네일 글자로 찾기 (예: 3, 골프)">
+    <div class="hint">최신 영상이 맨 위에 있어요</div>
+  </div>
+  <main id="list"></main>
+  <div class="empty" id="empty">찾는 제품이 없어요. 다른 글자로 찾아보세요!</div>
+  <footer>
+    가격·재고는 쿠팡에서 바뀔 수 있으니 구매 전에 확인해 주세요.<br>
+    해외 구매대행 상품은 배송이 오래 걸릴 수 있어요.<br>
+    © 신박쇼핑 · <a href="https://www.youtube.com/@구독하면알뜰해져요" rel="noopener">유튜브</a> · <a href="https://www.instagram.com/shinbak.shopping/" rel="noopener">인스타</a> · <a href="https://www.tiktok.com/@shinbak.shopping" rel="noopener">틱톡</a>
+  </footer>
+</div>
+
+<script>
+/* ▼▼ 새 영상은 여기 맨 아래에 한 덩어리 복사해서 추가 ▼▼
+   no: 영상 번호 / top: 썸네일 흰 줄 / big: 썸네일 초록 줄 / name: 제품 설명
+   sub: 작은 메모(없으면 "") / img: img 폴더 그림 / link: 쿠팡 파트너스 링크
+   show: false 이면 숨김(업로드 전 미리 넣어 둘 때) */
+const ITEMS = [
+  { no:1, top:"요즘 살림 고수들이", big:"도마를 안 꺼내는 이유",
+    name:"필플레이트 사각 20개입 · 한 장씩 벗겨 쓰는 접시", sub:"",
+    img:"img/01.jpg", link:"https://link.coupang.com/a/jdTJXNfIDk", show:true },
+  { no:2, top:"일본 주방을 발칵 뒤집은", big:"제품의 정체",
+    name:"쓰리코인즈 KITINTO 전자레인지 조리기 · 굽기·볶기·찌기", sub:"해외 구매대행 · 꺼낼 때 바닥이 뜨거워요",
+    img:"img/02.jpg", link:"https://link.coupang.com/a/jfZhpQHx0u", show:true },
+  { no:3, top:"보는 사람이 더 빵 터진다는", big:"골프용품의 정체",
+    name:"CaddySack 골프공 파우치 · 쥐면 공이 하나씩 톡", sub:"해외 구매대행",
+    img:"img/03.jpg", link:"https://link.coupang.com/a/jg8HX1GK1Q", show:true },
+  { no:4, top:"일본 문구 회사가 업계 룰을", big:"바꿔 버린 방법",
+    name:"고쿠요 하리낙스 컴팩트 알파 · 심 없는 스테이플러", sub:"최대 5장",
+    img:"img/04.jpg", link:"https://link.coupang.com/a/jfZQZlORfo", show:true },
+  { no:5, top:"007 악당들도 쓰던", big:"골프 알까기 수법",
+    name:"골프공 몰래 떨어뜨리는 장비 (멀리건 지니 유사품)", sub:"해외 구매대행",
+    img:"img/05.jpg", link:"https://link.coupang.com/a/jhIe4Y25BJ", show:false },
+];
+/* ▲▲ 여기까지 ▲▲ */
+
+const list = document.getElementById('list'), empty = document.getElementById('empty');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const items = ITEMS.filter(i => i.show).sort((a,b) => b.no - a.no);
+list.innerHTML = items.map(i => `
+  <a class="card" href="${esc(i.link)}" target="_blank" rel="sponsored noopener" data-no="${i.no}"
+     data-text="${esc((i.top+' '+i.big+' '+i.name+' '+i.sub).replace(/\s/g,''))}">
+    <div class="head"><span class="no">${i.no}호</span>
+      <div class="top">${esc(i.top)}</div><div class="big">${esc(i.big)}</div></div>
+    <img class="photo" src="${esc(i.img)}" alt="${esc(i.big)}" loading="lazy">
+    <div class="foot"><div class="name">${esc(i.name)}</div>${i.sub?`<div class="sub">${esc(i.sub)}</div>`:''}
+      <span class="btn">쿠팡에서 보기 →</span></div>
+  </a>`).join('');
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.replace(/\s|호|번/g,'');
+  let n = 0;
+  list.querySelectorAll('.card').forEach(c => {
+    const hit = !q || (/^\d+$/.test(q) ? c.dataset.no === String(+q) : c.dataset.text.includes(q));
+    c.style.display = hit ? '' : 'none'; if (hit) n++;
+  });
+  empty.style.display = n ? 'none' : 'block';
+});
+</script>
+</body>
+</html>
