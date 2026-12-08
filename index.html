@@ -63,7 +63,8 @@
 /* ▼▼ 새 영상은 여기 맨 아래에 한 덩어리 복사해서 추가 ▼▼
    no: 영상 번호 / top: 썸네일 흰 줄 / big: 썸네일 초록 줄 / name: 제품 설명
    sub: 작은 메모(없으면 "") / img: img 폴더 그림 / link: 쿠팡 파트너스 링크
-   show: false 이면 숨김(업로드 전 미리 넣어 둘 때) */
+   show: false 이면 숨김(업로드 전 미리 넣어 둘 때)
+   showFrom: 공개 시각(예 "2026-12-09T07:13:00+09:00"), 그 시각부터 저절로 보임 */
 const ITEMS = [
   { no:1, top:"요즘 살림 고수들이", big:"도마를 안 꺼내는 이유",
     name:"필플레이트 사각 20개입 · 한 장씩 벗겨 쓰는 접시", sub:"",
@@ -78,14 +79,15 @@ const ITEMS = [
     name:"고쿠요 하리낙스 컴팩트 알파 · 심 없는 스테이플러", sub:"최대 5장",
     img:"img/04.jpg", link:"https://link.coupang.com/a/jfZQZlORfo", show:true },
   { no:5, top:"007 악당들도 쓰던", big:"골프 알까기 수법",
-    name:"골프공 몰래 떨어뜨리는 장비 (멀리건 지니 유사품)", sub:"해외 구매대행",
-    img:"img/05.jpg", link:"https://link.coupang.com/a/jhIe4Y25BJ", show:false },
+    name:"Royalways 발목 골프공 홀더 · 발목에 공을 숨겨 두는 장비", sub:"해외 구매대행 · 도착까지 약 2주",
+    img:"img/05.jpg", link:"https://link.coupang.com/a/jiJ51kafro", show:true, showFrom:"2026-12-09T07:13:00+09:00" },
 ];
 /* ▲▲ 여기까지 ▲▲ */
 
 const list = document.getElementById('list'), empty = document.getElementById('empty');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const items = ITEMS.filter(i => i.show).sort((a,b) => b.no - a.no);
+const now = Date.now();
+const items = ITEMS.filter(i => i.show && (!i.showFrom || Date.parse(i.showFrom) <= now)).sort((a,b) => b.no - a.no);
 list.innerHTML = items.map(i => `
   <a class="card" href="${esc(i.link)}" target="_blank" rel="sponsored noopener" data-no="${i.no}"
      data-text="${esc((i.top+' '+i.big+' '+i.name+' '+i.sub).replace(/\s/g,''))}">
