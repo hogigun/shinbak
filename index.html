@@ -8,80 +8,82 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/profile.jpg">
 <style>
-  :root{--yellow:#FFD23F;--yellow2:#FFC21A;--red:#E8282B;--black:#161616;--green:#39FF14;--gray:#E6E6E6}
+  :root{--black:#161616;--green:#2BD60F;--line:#E9E9EC;--bg:#F5F5F7}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#F4F4F4;color:var(--black);-webkit-text-size-adjust:100%}
-  .wrap{max-width:520px;margin:0 auto;min-height:100vh;background:#F4F4F4}
-  header{background:repeating-conic-gradient(from 0deg at 50% 120%,var(--yellow) 0 6deg,var(--yellow2) 6deg 12deg);padding:22px 18px 18px;text-align:center;border-bottom:4px solid var(--black)}
-  header img{width:84px;height:84px;border-radius:50%;border:3px solid var(--black);background:#fff;display:block;margin:0 auto 10px}
-  header h1{font-size:26px;font-weight:900;letter-spacing:-1px;color:#fff;-webkit-text-stroke:1.2px var(--black);text-shadow:3px 3px 0 var(--red)}
-  header p{margin-top:6px;font-size:14px;font-weight:700}
-  .ad{background:var(--black);color:#fff;font-size:12px;line-height:1.5;padding:10px 16px;text-align:center}
-  .search{position:sticky;top:0;z-index:5;background:#F4F4F4;padding:12px 14px 8px}
-  .search input{width:100%;font-size:16px;padding:12px 14px;border:2.5px solid var(--black);border-radius:12px;background:#fff;outline:none}
-  .search input:focus{border-color:var(--red)}
-  .hint{font-size:12px;color:#666;padding:2px 4px 0}
-  main{padding:6px 14px 24px;display:flex;flex-direction:column;gap:14px}
-  .card{display:block;text-decoration:none;color:inherit;background:var(--black);border-radius:16px;overflow:hidden;border:2.5px solid var(--black);box-shadow:0 3px 0 rgba(0,0,0,.25)}
-  .card:active{transform:translateY(2px);box-shadow:none}
-  .head{padding:12px 14px 10px;position:relative}
-  .no{position:absolute;top:10px;right:12px;background:var(--red);color:#fff;font-size:13px;font-weight:900;padding:3px 9px;border-radius:999px}
-  .top{color:#fff;font-size:15px;font-weight:800;padding-right:52px}
-  .big{color:var(--green);font-size:23px;font-weight:900;letter-spacing:-.5px;margin-top:2px}
-  .photo{display:block;width:100%;aspect-ratio:480/368;object-fit:cover;background:#333}
-  .foot{background:#fff;padding:11px 14px 13px}
-  .name{font-size:14px;font-weight:700;line-height:1.4}
-  .sub{font-size:12px;color:#777;margin-top:3px}
-  .btn{margin-top:10px;display:block;text-align:center;background:var(--yellow);border:2.5px solid var(--black);border-radius:10px;padding:11px;font-size:16px;font-weight:900}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--black);-webkit-text-size-adjust:100%}
+  .ad{background:#fff;color:#D0342C;font-size:11.5px;line-height:1.45;padding:8px 14px;text-align:center;border-bottom:1px solid var(--line)}
+  .wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:0 14px}
+  header{text-align:center;padding:26px 0 16px}
+  header img{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  header h1{font-size:20px;font-weight:800;letter-spacing:-.5px}
+  header p{margin-top:5px;font-size:13px;color:#777}
+  .sns{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .sns a{font-size:12px;font-weight:700;color:#444;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .search{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
+  .search label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #DADADF;border-radius:12px;padding:0 12px}
+  .search svg{flex:none;color:#999}
+  .search input{flex:1;min-width:0;font-size:16px;padding:12px 0;border:0;outline:none;background:transparent}
+  .search label:focus-within{border-color:var(--black)}
+  main{display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
+  .row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .row:active{background:#F0F0F2}
+  .row img{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover;background:#eee}
+  .txt{flex:1;min-width:0;text-align:center}
+  .ttl{font-size:15px;font-weight:700;line-height:1.35;word-break:keep-all}
+  .new{display:inline-block;vertical-align:2px;margin-left:5px;background:var(--black);color:var(--green);font-size:10px;font-weight:900;padding:2px 6px;border-radius:5px}
+  .chev{flex:none;color:#AAA;font-size:20px;line-height:1}
   .empty{display:none;text-align:center;padding:30px 0;color:#777;font-size:14px}
-  footer{padding:18px 16px 34px;font-size:11.5px;color:#777;line-height:1.6;text-align:center}
-  footer a{color:#555}
+  footer{padding:14px 4px 34px;font-size:11.5px;color:#888;line-height:1.6;text-align:center}
 </style>
 </head>
 <body>
+<div class="ad">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
 <div class="wrap">
   <header>
     <img src="img/profile.jpg" alt="신박쇼핑">
-    <h1>신박쇼핑 제품 모음</h1>
-    <p>영상 속 신박템, 여기서 바로 찾으세요 👇</p>
+    <h1>신박쇼핑</h1>
+    <p>영상 속 신박템, 번호로 바로 찾으세요 👇</p>
+    <div class="sns">
+      <a href="https://www.youtube.com/@구독하면알뜰해져요" rel="noopener">유튜브</a>
+      <a href="https://www.instagram.com/shinbak.shopping/" rel="noopener">인스타</a>
+      <a href="https://www.tiktok.com/@shinbak.shopping" rel="noopener">틱톡</a>
+    </div>
   </header>
-  <div class="ad">이 페이지는 쿠팡 파트너스 활동의 일환으로,<br>이에 따른 일정액의 수수료를 제공받습니다.</div>
-  <div class="search">
-    <input id="q" type="search" inputmode="search" placeholder="영상 번호나 썸네일 글자로 찾기 (예: 3, 골프)">
-    <div class="hint">최신 영상이 맨 위에 있어요</div>
-  </div>
+  <div class="search"><label>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" inputmode="search" placeholder="검색어나 영상 번호를 입력하세요">
+  </label></div>
   <main id="list"></main>
   <div class="empty" id="empty">찾는 제품이 없어요. 다른 글자로 찾아보세요!</div>
   <footer>
     가격·재고는 쿠팡에서 바뀔 수 있으니 구매 전에 확인해 주세요.<br>
-    해외 구매대행 상품은 배송이 오래 걸릴 수 있어요.<br>
-    © 신박쇼핑 · <a href="https://www.youtube.com/@구독하면알뜰해져요" rel="noopener">유튜브</a> · <a href="https://www.instagram.com/shinbak.shopping/" rel="noopener">인스타</a> · <a href="https://www.tiktok.com/@shinbak.shopping" rel="noopener">틱톡</a>
+    해외 구매대행 상품은 배송이 오래 걸릴 수 있어요.<br>© 신박쇼핑
   </footer>
 </div>
 
 <script>
 /* ▼▼ 새 영상은 여기 맨 아래에 한 덩어리 복사해서 추가 ▼▼
-   no: 영상 번호 / top: 썸네일 흰 줄 / big: 썸네일 초록 줄 / name: 제품 설명
+   no: 영상 번호 / title: 목록에 보일 짧은 상품명(없으면 name의 「·」 앞부분) / top: 썸네일 흰 줄 / big: 썸네일 초록 줄 / name: 제품 설명
    sub: 작은 메모(없으면 "") / img: img 폴더 그림 / link: 쿠팡 파트너스 링크
    show: false 이면 숨김(업로드 전 미리 넣어 둘 때)
    showFrom: 공개 시각(예 "2026-12-09T07:13:00+09:00"), 그 시각부터 저절로 보임 */
 const ITEMS = [
-  { no:1, top:"요즘 살림 고수들이", big:"도마를 안 꺼내는 이유",
+  { no:1, title:"한 장씩 벗겨 쓰는 일회용 접시", top:"요즘 살림 고수들이", big:"도마를 안 꺼내는 이유",
     name:"필플레이트 사각 20개입 · 한 장씩 벗겨 쓰는 접시", sub:"",
     img:"img/01.jpg", link:"https://link.coupang.com/a/jdTJXNfIDk", show:true },
-  { no:2, top:"일본 주방을 발칵 뒤집은", big:"제품의 정체",
+  { no:2, title:"전자레인지 그릴 조리기", top:"일본 주방을 발칵 뒤집은", big:"제품의 정체",
     name:"쓰리코인즈 KITINTO 전자레인지 조리기 · 굽기·볶기·찌기", sub:"해외 구매대행 · 꺼낼 때 바닥이 뜨거워요",
     img:"img/02.jpg", link:"https://link.coupang.com/a/jfZhpQHx0u", show:true },
-  { no:3, top:"보는 사람이 더 빵 터진다는", big:"골프용품의 정체",
+  { no:3, title:"골프공 톡 나오는 파우치", top:"보는 사람이 더 빵 터진다는", big:"골프용품의 정체",
     name:"CaddySack 골프공 파우치 · 쥐면 공이 하나씩 톡", sub:"해외 구매대행",
     img:"img/03.jpg", link:"https://link.coupang.com/a/jg8HX1GK1Q", show:true },
-  { no:4, top:"일본 문구 회사가 업계 룰을", big:"바꿔 버린 방법",
+  { no:4, title:"심 없는 스테이플러", top:"일본 문구 회사가 업계 룰을", big:"바꿔 버린 방법",
     name:"고쿠요 하리낙스 컴팩트 알파 · 심 없는 스테이플러", sub:"최대 5장",
     img:"img/04.jpg", link:"https://link.coupang.com/a/jfZQZlORfo", show:true },
-  { no:5, top:"007 악당들도 쓰던", big:"골프 알까기 수법",
+  { no:5, title:"발목 골프공 홀더", top:"007 악당들도 쓰던", big:"골프 알까기 수법",
     name:"Royalways 발목 골프공 홀더 · 발목에 공을 숨겨 두는 장비", sub:"해외 구매대행 · 도착까지 약 2주",
     img:"img/05.jpg", link:"https://link.coupang.com/a/jiJ51kafro", show:true, showFrom:"2026-12-09T07:13:00+09:00" },
-  { no:6, top:"누룽지 하려고 샀다가", big:"디저트 가게 연 팬",
+  { no:6, title:"양면 누룽지팬", top:"누룽지 하려고 샀다가", big:"디저트 가게 연 팬",
     name:"이지쿠커 원형 누룽지팬 24.5cm · 위아래로 눌러 굽는 양면팬", sub:"크룽지는 약불에서",
     img:"img/06.jpg", link:"https://link.coupang.com/a/jhD9yZgV76", show:true, showFrom:"2026-12-09T17:15:00+09:00" },
 ];
@@ -91,19 +93,18 @@ const list = document.getElementById('list'), empty = document.getElementById('e
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const now = Date.now();
 const items = ITEMS.filter(i => i.show && (!i.showFrom || Date.parse(i.showFrom) <= now)).sort((a,b) => b.no - a.no);
-list.innerHTML = items.map(i => `
-  <a class="card" href="${esc(i.link)}" target="_blank" rel="sponsored noopener" data-no="${i.no}"
-     data-text="${esc((i.top+' '+i.big+' '+i.name+' '+i.sub).replace(/\s/g,''))}">
-    <div class="head"><span class="no">${i.no}호</span>
-      <div class="top">${esc(i.top)}</div><div class="big">${esc(i.big)}</div></div>
-    <img class="photo" src="${esc(i.img)}" alt="${esc(i.big)}" loading="lazy">
-    <div class="foot"><div class="name">${esc(i.name)}</div>${i.sub?`<div class="sub">${esc(i.sub)}</div>`:''}
-      <span class="btn">쿠팡에서 보기 →</span></div>
+const title = i => i.title || i.name.split(' · ')[0];
+list.innerHTML = items.map((i, k) => `
+  <a class="row" href="${esc(i.link)}" target="_blank" rel="sponsored noopener" data-no="${i.no}"
+     data-text="${esc(((i.title||'')+' '+i.top+' '+i.big+' '+i.name+' '+i.sub).replace(/\s/g,''))}">
+    <img src="${esc(i.img)}" alt="" loading="lazy">
+    <div class="txt"><div class="ttl">${i.no}번. ${esc(title(i))}${k===0?'<span class="new">NEW</span>':''}</div></div>
+    <span class="chev">›</span>
   </a>`).join('');
 document.getElementById('q').addEventListener('input', e => {
   const q = e.target.value.replace(/\s|호|번/g,'');
   let n = 0;
-  list.querySelectorAll('.card').forEach(c => {
+  list.querySelectorAll('.row').forEach(c => {
     const hit = !q || (/^\d+$/.test(q) ? c.dataset.no === String(+q) : c.dataset.text.includes(q));
     c.style.display = hit ? '' : 'none'; if (hit) n++;
   });
