@@ -32,6 +32,8 @@
   .ttl{font-size:15px;font-weight:700;line-height:1.35;word-break:keep-all}
   .new{display:inline-block;vertical-align:2px;margin-left:5px;background:var(--black);color:var(--green);font-size:10px;font-weight:900;padding:2px 6px;border-radius:5px}
   .chev{flex:none;color:#AAA;font-size:20px;line-height:1}
+  .row.pick{border:2px solid var(--black);box-shadow:0 0 0 3px var(--green)}
+  .here{display:block;font-size:11px;font-weight:900;color:#0A7A2F;margin-bottom:2px}
   .empty{display:none;text-align:center;padding:30px 0;color:#777;font-size:14px}
   footer{padding:14px 4px 34px;font-size:11.5px;color:#888;line-height:1.6;text-align:center}
 </style>
@@ -113,6 +115,21 @@ list.innerHTML = items.map((i, k) => `
     <div class="txt"><div class="ttl">${i.no}번. ${esc(title(i))}${k===0?'<span class="new">NEW</span>':''}</div></div>
     <span class="chev">›</span>
   </a>`).join('');
+/* 상품별 바로 가기: 주소 끝에 #번호(예: .../shinbak/#7)를 붙이면 그 상품이 맨 위에 표시됨 */
+const rowsInOrder = [...list.children];
+const pickRow = () => {
+  rowsInOrder.forEach(r => list.append(r));
+  list.querySelectorAll('.row.pick').forEach(r => { r.classList.remove('pick'); const h = r.querySelector('.here'); if (h) h.remove(); });
+  const no = parseInt((location.hash || '').replace(/\D/g, ''), 10);
+  const el = no ? list.querySelector('.row[data-no="' + no + '"]') : null;
+  if (!el) return;
+  el.classList.add('pick');
+  el.querySelector('.ttl').insertAdjacentHTML('afterbegin', '<span class="here">찾으시던 상품이에요 👇</span>');
+  list.prepend(el);
+  window.scrollTo(0, 0);
+};
+pickRow();
+window.addEventListener('hashchange', pickRow);
 document.getElementById('q').addEventListener('input', e => {
   const q = e.target.value.replace(/\s|호|번/g,'');
   let n = 0;
