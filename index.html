@@ -3,10 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>신박쇼핑 | 영상 속 제품 모음</title>
-<meta name="description" content="신박쇼핑 쇼츠에 나온 신박한 제품 링크 모음">
+<title>신박펀딩샵 | 영상 속 신박템 모음</title>
+<meta name="description" content="신박펀딩샵 쇼츠에 나온 신박한 펀딩 천재템·살림템을 영상 번호로 바로 찾는 모음">
+<meta name="theme-color" content="#161616">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="신박펀딩샵">
+<meta property="og:title" content="신박펀딩샵 | 영상 속 신박템 모음">
+<meta property="og:description" content="쇼츠에 나온 신박템, 영상 번호로 바로 찾으세요 👇">
+<meta property="og:url" content="https://hogigun.github.io/shinbak/">
+<meta property="og:image" content="https://hogigun.github.io/shinbak/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/profile.jpg">
+<link rel="apple-touch-icon" href="img/profile.jpg">
 <style>
   :root{--black:#161616;--green:#2BD60F;--line:#E9E9EC;--bg:#F5F5F7}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -32,6 +44,19 @@
   .ttl{font-size:15px;font-weight:700;line-height:1.35;word-break:keep-all}
   .new{display:inline-block;vertical-align:2px;margin-left:5px;background:var(--black);color:var(--green);font-size:10px;font-weight:900;padding:2px 6px;border-radius:5px}
   .chev{flex:none;color:#AAA;font-size:20px;line-height:1}
+  .note{margin-top:3px;font-size:12.5px;line-height:1.4;color:#666;word-break:keep-all}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .tag{font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;background:#F1F1F4;color:#666}
+  .tag.price{background:#E8FBE3;color:#0A7A2F}
+  .tag.wait{background:#FFF4D6;color:#8A5A00}
+  .row.off{background:#FAFAFB;box-shadow:none}
+  .row.off img{filter:saturate(.85)}
+  .sim{margin-top:6px;font-size:12px;line-height:1.5}
+  .sim a{color:#0A7A2F;font-weight:700;text-decoration:none}
+  .gap{display:flex;align-items:center;gap:10px;font-size:12px;color:#999;padding:4px 12px;border:1px dashed #DADADF;border-radius:12px}
+  .gap b{color:#777}
+  .sec{font-size:13px;font-weight:800;color:#555;margin:14px 2px 0}
+  .sec small{display:block;font-weight:500;color:#999;font-size:11.5px;margin-top:2px}
   .row.pick{border:2px solid var(--black);box-shadow:0 0 0 3px var(--green)}
   .here{display:block;font-size:11px;font-weight:900;color:#0A7A2F;margin-bottom:2px}
   .empty{display:none;text-align:center;padding:30px 0;color:#777;font-size:14px}
@@ -58,72 +83,116 @@
   <main id="list"></main>
   <div class="empty" id="empty">찾는 제품이 없어요. 다른 글자로 찾아보세요!</div>
   <footer>
-    가격·재고는 쿠팡에서 바뀔 수 있으니 구매 전에 확인해 주세요.<br>
-    해외 구매대행 상품은 배송이 오래 걸릴 수 있어요.<br>© 신박쇼핑
+    가격대는 쿠팡에서 확인한 날 기준이에요. 가격·재고는 바뀔 수 있으니 구매 전에 확인해 주세요.<br>
+    해외 구매대행 상품은 배송이 오래 걸릴 수 있어요.<br>© 신박펀딩샵
   </footer>
 </div>
 
 <script>
 /* ▼▼ 새 영상은 여기 맨 아래에 한 덩어리 복사해서 추가 ▼▼
-   no: 영상 번호 / title: 목록에 보일 짧은 상품명(없으면 name의 「·」 앞부분) / top: 썸네일 흰 줄 / big: 썸네일 초록 줄 / name: 제품 설명
-   sub: 작은 메모(없으면 "") / img: img 폴더 그림 / link: 쿠팡 파트너스 링크
-   show: false 이면 숨김(업로드 전 미리 넣어 둘 때)
+   no: 영상 번호(= 주소 #번호) / title: 목록에 보일 짧은 상품명(꼭 넣기) / top·big: 썸네일 흰 줄·초록 줄 / name: 쿠팡 상품명
+   note: 한 줄 평(이 템이 뭐가 신박한지, 사실만) / price: 가격대(쿠팡에서 직접 본 값만, 모르면 "")
+   sub: 작은 메모(해외 구매대행 등, 없으면 "") / img: img 폴더 그림 / link: 쿠팡 파트너스 링크
+   ▷ 링크가 아직 없는 영상: link:"" 로 두고 wait 에 사정을 적기(예 "쿠팡 링크 준비 중", "국내 쿠팡 판매 없음")
+     → 「링크 준비 중」 칸에 보이고, 눌리지 않음. 나중에 link 만 채우면 위 목록으로 올라감
+   ▷ similar: 비슷한 추천템 [{ title:"짧은 이름", link:"쿠팡 파트너스 링크" }] (없으면 [])
+   show: false 이면 숨김 / gap: 숨긴 번호 자리에 보일 안내(예 "영상이 내려가 비워 둔 번호예요")
    showFrom: 공개 시각(예 "2026-12-09T07:13:00+09:00"), 그 시각부터 저절로 보임 */
 const ITEMS = [
   { no:1, title:"한 장씩 벗겨 쓰는 일회용 접시", top:"요즘 살림 고수들이", big:"도마를 안 꺼내는 이유",
-    name:"필플레이트 사각 20개입 · 한 장씩 벗겨 쓰는 접시", sub:"",
+    name:"필플레이트 사각 20개입 · 한 장씩 벗겨 쓰는 접시", note:"다 쓴 접시는 한 장 벗겨 버리면 끝, 설거지·도마 꺼낼 일이 줄어요", price:"", sub:"20개입",
     img:"img/01.jpg", link:"https://link.coupang.com/a/jdTJXNfIDk", show:true },
   { no:2, title:"전자레인지 그릴 조리기", top:"일본 주방을 발칵 뒤집은", big:"제품의 정체",
-    name:"쓰리코인즈 KITINTO 전자레인지 조리기 · 굽기·볶기·찌기", sub:"해외 구매대행 · 꺼낼 때 바닥이 뜨거워요",
+    name:"쓰리코인즈 KITINTO 전자레인지 조리기 · 굽기·볶기·찌기", note:"불 없이 전자레인지로 굽고 볶고 찌는 일본 쓰리코인즈 조리기", price:"", sub:"해외 구매대행 · 꺼낼 때 바닥이 뜨거워요",
     img:"img/02.jpg", link:"https://link.coupang.com/a/jfZhpQHx0u", show:true },
   { no:3, title:"골프공 톡 나오는 파우치", top:"보는 사람이 더 빵 터진다는", big:"골프용품의 정체",
-    name:"CaddySack 골프공 파우치 · 쥐면 공이 하나씩 톡", sub:"해외 구매대행",
+    name:"CaddySack 골프공 파우치 · 쥐면 공이 하나씩 톡", note:"허리를 안 숙여도 쥐기만 하면 골프공이 하나씩 톡 나와요", price:"", sub:"해외 구매대행",
     img:"img/03.jpg", link:"https://link.coupang.com/a/jg8HX1GK1Q", show:true },
   { no:4, title:"심 없는 스테이플러", top:"일본 문구 회사가 업계 룰을", big:"바꿔 버린 방법",
-    name:"고쿠요 하리낙스 컴팩트 알파 · 심 없는 스테이플러", sub:"최대 5장",
+    name:"고쿠요 하리낙스 컴팩트 알파 · 심 없는 스테이플러", note:"철심 없이 종이를 눌러 묶어서, 심 살 일도 뺄 일도 없어요", price:"", sub:"최대 5장",
     img:"img/04.jpg", link:"https://link.coupang.com/a/jfZQZlORfo", show:true },
   { no:5, title:"발목 골프공 홀더", top:"007 악당들도 쓰던", big:"골프 알까기 수법",
-    name:"Royalways 발목 골프공 홀더 · 발목에 공을 숨겨 두는 장비", sub:"해외 구매대행 · 도착까지 약 2주",
+    name:"Royalways 발목 골프공 홀더 · 발목에 공을 숨겨 두는 장비", note:"발목에 골프공을 끼워 다니는 홀더, 영상 속 「알까기」 그 장비예요", price:"", sub:"해외 구매대행 · 도착까지 약 2주",
     img:"img/05.jpg", link:"https://link.coupang.com/a/jiJ51kafro", show:true, showFrom:"2026-12-09T07:13:00+09:00" },
   { no:6, title:"양면 누룽지팬", top:"누룽지 하려고 샀다가", big:"디저트 가게 연 팬",
-    name:"이지쿠커 원형 누룽지팬 24.5cm · 위아래로 눌러 굽는 양면팬", sub:"크룽지는 약불에서",
-    img:"img/06.jpg", link:"https://link.coupang.com/a/jhD9yZgV76", show:false, showFrom:"2026-12-09T17:15:00+09:00" },
-  { no:7, title:"상어 지느러미 바퀴 샤크휠", top:"펀딩 천재템", big:"샤크휠",
-    name:"SHARK WHEEL 샤크휠 60MM 78A 캘리포니아 롤", sub:"",
+    name:"이지쿠커 원형 누룽지팬 24.5cm · 위아래로 눌러 굽는 양면팬", note:"", price:"", sub:"크룽지는 약불에서",
+    img:"img/06.jpg", link:"https://link.coupang.com/a/jhD9yZgV76", show:false, gap:"영상이 내려가 비워 둔 번호예요", showFrom:"2026-12-09T17:15:00+09:00" },
+  { no:7, title:"네모 바퀴 샤크휠", top:"펀딩 천재템", big:"샤크휠",
+    name:"SHARK WHEEL 샤크휠 60MM 78A 캘리포니아 롤", note:"샤크탱크 출신, 네모처럼 생겼는데 매끈하게 굴러가는 상어 지느러미 바퀴", price:"13만 원대(4개)", sub:"",
     img:"img/07.jpg", link:"https://link.coupang.com/a/jk3AYx3X88", show:true, showFrom:"2026-12-10T19:00:00+09:00" },
   { no:8, title:"벌레 잡는 소금총 버그어솔트", top:"펀딩 천재템", big:"버그어솔트",
-    name:"[해외] 버그어솔트 3.0 소금총 오렌지 블랙", sub:"해외 구매대행",
+    name:"[해외] 버그어솔트 3.0 소금총 오렌지 블랙", note:"총알 대신 식탁 소금을 쏴서 파리를 잡는 총, 인디고고 목표 38배", price:"9만 원대", sub:"해외 구매대행",
     img:"img/08.jpg", link:"https://link.coupang.com/a/jk3C4PNi1Y", show:true, showFrom:"2026-12-11T17:30:00+09:00" },
   { no:9, title:"꿀이 수도꼭지로 나오는 벌통 플로우하이브", top:"펀딩 천재템", big:"플로우하이브",
-    name:"플로우 하이브 풀세트", sub:"",
+    name:"플로우 하이브 풀세트", note:"레버를 돌리면 벌집을 안 열고도 꿀이 꼭지로 흘러나오는 벌통", price:"60만 원대(풀세트)", sub:"",
     img:"img/09.jpg", link:"https://link.coupang.com/a/jk3BFDeNwa", show:true, showFrom:"2026-12-12T07:00:00+09:00" },
   { no:10, title:"손바닥 컬러 프린터 프린큐브", top:"펀딩 천재템", big:"프린큐브",
-    name:"프린큐브(PrinCube) 휴대용 손바닥 프린터 본품+잉크", sub:"",
+    name:"프린큐브(PrinCube) 휴대용 손바닥 프린터 본품+잉크", note:"폰으로 그림을 보내고 쓱 밀면 종이·팔·티셔츠에 컬러로 찍혀요", price:"15만 원대(본품+잉크)", sub:"",
     img:"img/10.jpg", link:"https://link.coupang.com/a/jk3Cnj3COP", show:true },
   { no:11, title:"멕시코 국민 빨래비누 조트", top:"살림 꿀템", big:"조트 빨래비누",
-    name:"조트 세탁비누 화이트 400g", sub:"",
+    name:"조트 세탁비누 화이트 400g", note:"멕시코에서 광고 없이 입소문으로 팔리는 흰 빨래비누, 찌든 때 부분 세탁용", price:"6천 원대(1개)", sub:"",
     img:"img/11.jpg", link:"https://link.coupang.com/a/jp2LTDf4ua", show:true },
   { no:12, title:"진짜 녹는 성에제거 스프레이", top:"전자파 제설기 대신", big:"진짜 되는 성에 제거템",
-    name:"불스원 레인OK 성에제거 스프레이 400ml", sub:"",
+    name:"불스원 레인OK 성에제거 스프레이 400ml", note:"얼어붙은 차 유리에 뿌려 성에를 녹이는 스프레이, 긁개 없이 출발", price:"", sub:"400ml",
     img:"img/12.jpg", link:"https://link.coupang.com/a/jp3xC1YCHs", show:true },
   { no:13, title:"신발에 끼우는 5핀 아이젠", top:"엄마 이거 없이 나가면", big:"5핀 아이젠",
-    name:"벅703 여성용 도시형 아이젠 2p", sub:"",
+    name:"벅703 여성용 도시형 아이젠 2p", note:"평소 신발에 끼우기만 하면 빙판길에서 덜 미끄러지는 도시형 아이젠", price:"", sub:"여성용 · 2개",
     img:"img/13.jpg", link:"https://link.coupang.com/a/jp4xvDPYw8", show:true },
+  /* ↓ 영상은 나왔는데 쿠팡 링크가 아직 없는 편(링크 받으면 link 채우기) */
+  { no:14, title:"암행어사 마패 교통카드", top:"지하철에서 암행어사 출두", big:"마패 교통카드",
+    name:"", note:"마패 모양 그대로 찍고 타는 교통카드, 와디즈 펀딩 출신", price:"", sub:"",
+    wait:"쿠팡 링크 준비 중", similar:[], img:"img/14.jpg", link:"", show:true, showFrom:"2026-12-10T16:08:00+09:00" },
+  { no:15, title:"굽 빼면 플랫슈즈 되는 하이힐", top:"샤크탱크가 놓친", big:"미친 변신 하이힐",
+    name:"", note:"굽을 돌려 빼고 아치를 펴면 플랫슈즈로 변신, 샤크탱크 출신 패션풋웨어", price:"", sub:"",
+    wait:"국내 쿠팡 판매 없음 · 비슷한 템 찾는 중", similar:[], img:"img/15.jpg", link:"", show:true, showFrom:"2026-12-11T07:00:00+09:00" },
+  { no:16, title:"쌍쌍바 보조배터리", top:"쌍쌍바로 폰을 충전한다고?", big:"미친 굿즈",
+    name:"", note:"쌍쌍바 모양 그대로 만든 충전 굿즈, 와디즈에서 하루 만에 4억", price:"", sub:"",
+    wait:"쿠팡 링크 준비 중", similar:[], img:"img/16.jpg", link:"", show:true, showFrom:"2026-12-11T12:15:00+09:00" },
+  { no:17, title:"두꺼비 소주 디스펜서", top:"잔만 갖다 대면", big:"소주 따라주는 두꺼비",
+    name:"", note:"잔을 갖다 대면 소주를 따라주는 진로 두꺼비, 와디즈 5억 펀딩", price:"", sub:"",
+    wait:"쿠팡 링크 준비 중", similar:[], img:"img/17.jpg", link:"", show:true, showFrom:"2026-12-12T12:15:00+09:00" },
+  { no:18, title:"바다에서 목숨 구하는 주황 띠", top:"샤크 5명이 전부 거절한", big:"1,500만 달러 주황 비닐",
+    name:"", note:"바다에 펼치면 약 7.6m 주황 띠가 떠서 헬기에서 바로 보이는 생존템(시레스큐)", price:"", sub:"",
+    wait:"국내 쿠팡 판매 없음 · 비슷한 템 찾는 중", similar:[], img:"img/18.jpg", link:"", show:true, showFrom:"2026-12-12T17:00:00+09:00" },
 ];
 /* ▲▲ 여기까지 ▲▲ */
 
 const list = document.getElementById('list'), empty = document.getElementById('empty');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const now = Date.now();
-const items = ITEMS.filter(i => i.show && (!i.showFrom || Date.parse(i.showFrom) <= now)).sort((a,b) => b.no - a.no);
+const live = i => !i.showFrom || Date.parse(i.showFrom) <= now;
+const byNo = (a,b) => b.no - a.no;
+const buy  = ITEMS.filter(i => i.show && live(i) && i.link).sort(byNo);
+const wait = ITEMS.filter(i => i.show && live(i) && !i.link).sort(byNo);
+const gaps = ITEMS.filter(i => !i.show && i.gap);
 const title = i => i.title || i.name.split(' · ')[0];
-list.innerHTML = items.map((i, k) => `
-  <a class="row" href="${esc(i.link)}" target="_blank" rel="sponsored noopener" data-no="${i.no}"
-     data-text="${esc(((i.title||'')+' '+i.top+' '+i.big+' '+i.name+' '+i.sub).replace(/\s/g,''))}">
+const tags = i => {
+  const t = [];
+  if (i.price) t.push(`<span class="tag price">${esc(i.price)}</span>`);
+  if (i.wait) t.push(`<span class="tag wait">${esc(i.wait)}</span>`);
+  if (i.sub) i.sub.split(' · ').forEach(x => t.push(`<span class="tag">${esc(x)}</span>`));
+  return t.length ? `<div class="tags">${t.join('')}</div>` : '';
+};
+const dataText = i => esc(((i.title||'')+' '+i.top+' '+i.big+' '+i.name+' '+(i.note||'')+' '+i.sub).replace(/\s/g,''));
+const body = (i, isNew) => `
     <img src="${esc(i.img)}" alt="" loading="lazy">
-    <div class="txt"><div class="ttl">${i.no}번. ${esc(title(i))}${k===0?'<span class="new">NEW</span>':''}</div></div>
-    <span class="chev">›</span>
-  </a>`).join('');
+    <div class="txt"><div class="ttl">${i.no}번. ${esc(title(i))}${isNew?'<span class="new">NEW</span>':''}</div>
+      ${i.note ? `<div class="note">${esc(i.note)}</div>` : ''}${tags(i)}
+      ${(i.similar||[]).length ? `<div class="sim">비슷한 추천템 · ${i.similar.map(s => `<a href="${esc(s.link)}" target="_blank" rel="sponsored noopener">${esc(s.title)} ›</a>`).join(' ')}</div>` : ''}</div>`;
+const rowHTML = (i, k) => i.link
+  ? `<a class="row" href="${esc(i.link)}" target="_blank" rel="sponsored noopener" data-no="${i.no}" data-text="${dataText(i)}">${body(i, k===0)}
+    <span class="chev">›</span></a>`
+  : `<div class="row off" data-no="${i.no}" data-text="${dataText(i)}">${body(i, false)}</div>`;
+const gapHTML = g => `<div class="row gap" data-no="${g.no}" data-text=""><b>${g.no}번</b> ${esc(g.gap)}</div>`;
+/* 숨긴 번호(예: 6번)는 앞뒤 번호 사이에 안내 줄로 넣어 「누락」으로 보이지 않게 */
+const mainRows = [];
+buy.forEach((i, k) => {
+  mainRows.push(rowHTML(i, k));
+  gaps.filter(g => g.no < i.no && !buy.some(b => b.no < i.no && b.no > g.no)).forEach(g => mainRows.push(gapHTML(g)));
+});
+list.innerHTML = mainRows.join('') + (wait.length
+  ? `<div class="sec" data-sec>🔗 링크 준비 중인 영상 템<small>영상은 나왔는데 쿠팡에 없거나 링크를 준비 중이에요. 링크가 생기면 위 목록으로 올라가요.</small></div>` + wait.map(i => rowHTML(i, 1)).join('')
+  : '');
 /* 상품별 바로 가기: 주소 끝에 #번호(예: .../shinbak/#7)를 붙이면 그 상품이 맨 위에 표시됨 */
 const rowsInOrder = [...list.children];
 const pickRow = () => {
@@ -133,7 +202,7 @@ const pickRow = () => {
   const el = no ? list.querySelector('.row[data-no="' + no + '"]') : null;
   if (!el) return;
   el.classList.add('pick');
-  el.querySelector('.ttl').insertAdjacentHTML('afterbegin', '<span class="here">찾으시던 상품이에요 👇</span>');
+  if (el.querySelector('.ttl')) el.querySelector('.ttl').insertAdjacentHTML('afterbegin', '<span class="here">찾으시던 상품이에요 👇</span>');
   list.prepend(el);
   window.scrollTo(0, 0);
 };
@@ -143,9 +212,10 @@ document.getElementById('q').addEventListener('input', e => {
   const q = e.target.value.replace(/\s|호|번/g,'');
   let n = 0;
   list.querySelectorAll('.row').forEach(c => {
-    const hit = !q || (/^\d+$/.test(q) ? c.dataset.no === String(+q) : c.dataset.text.includes(q));
+    const hit = !q || (/^\d+$/.test(q) ? c.dataset.no === String(+q) : (c.dataset.text && c.dataset.text.includes(q)));
     c.style.display = hit ? '' : 'none'; if (hit) n++;
   });
+  const sec = list.querySelector('[data-sec]'); if (sec) sec.style.display = q ? 'none' : '';
   empty.style.display = n ? 'none' : 'block';
 });
 </script>
