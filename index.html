@@ -44,6 +44,12 @@ main{display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
 .new{display:inline-block;vertical-align:1px;margin-left:6px;background:var(--g);color:#000;font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:5px;letter-spacing:.04em}
 .go{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1F1F23;color:var(--g);font-size:15px}
 .row.pick{border-color:var(--g);box-shadow:0 0 0 1px var(--g),0 0 24px rgba(57,255,106,.25)}
+.row.multi{flex-wrap:wrap}
+.row.multi .txt{flex:1 1 0}
+.subs{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.subs a{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#1F1F23;border:1px solid #2A2A2F;border-radius:10px;padding:8px 10px;text-decoration:none;color:#F4F4F5;font-size:13px;font-weight:600;word-break:keep-all}
+.subs a b{color:var(--g);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.subs a:active{border-color:var(--g)}
 .here{display:block;font-size:11px;font-weight:800;color:var(--g);margin-bottom:3px}
 footer{padding:16px 4px 40px;font-size:11.5px;color:#6a6a72;line-height:1.7;text-align:center}
 footer .brand{display:inline-block;margin-top:10px;letter-spacing:.25em;font-size:10px;color:#4a4a52}
@@ -74,7 +80,12 @@ const esc0 = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>'
 const dtext = i => esc0(((i.title||'')+' '+i.top+' '+i.big+' '+i.name+' '+i.sub).replace(/\s/g,''));
 const ttl0 = i => i.title || i.name.split(' · ')[0];
 const pad = n => String(n).padStart(2,'0');
-function rowHTML(i, k) { return `<a class="row" href="${esc0(i.link)}" target="_blank" rel="sponsored noopener" data-no="${i.no}" data-text="${dtext(i)}">
+function rowHTML(i, k) {
+  if (i.links) return `<div class="row multi" data-no="${i.no}" data-text="${dtext(i)}">
+    <img src="${esc0(i.img)}" alt="" loading="lazy">
+    <div class="txt"><div class="no">NO. ${pad(i.no)}${k===0?'<span class="new">NEW</span>':''}</div><div class="ttl">${esc0(ttl0(i))}</div></div>
+    <div class="subs">${i.links.map(l => `<a href="${esc0(l.url)}" target="_blank" rel="sponsored noopener">${esc0(l.label)}<b>${esc0(l.price)}</b></a>`).join('')}</div></div>`;
+  return `<a class="row" href="${esc0(i.link)}" target="_blank" rel="sponsored noopener" data-no="${i.no}" data-text="${dtext(i)}">
     <img src="${esc0(i.img)}" alt="" loading="lazy">
     <div class="txt"><div class="no">NO. ${pad(i.no)}${k===0?'<span class="new">NEW</span>':''}</div><div class="ttl">${esc0(ttl0(i))}</div></div>
     <span class="go">→</span></a>`; }
@@ -83,6 +94,7 @@ function rowHTML(i, k) { return `<a class="row" href="${esc0(i.link)}" target="_
    no: 영상 번호 / title: 목록에 보일 짧은 상품명(없으면 name의 「·」 앞부분) / top: 썸네일 흰 줄 / big: 썸네일 초록 줄 / name: 제품 설명
    sub: 작은 메모(없으면 "") / img: img 폴더 그림 / link: 쿠팡 파트너스 링크
    show: false 이면 숨김(업로드 전 미리 넣어 둘 때)
+   links: 한 영상에 상품이 여러 개면 [{label:"이름", price:"8,900원", url:"쿠팡 링크"}, …] (카드 안에 버튼으로 나옴, link엔 대표 링크)
    showFrom: 공개 시각(예 "2026-12-09T07:13:00+09:00"), 그 시각부터 저절로 보임 */
 const ITEMS = [
   { no:1, title:"한 장씩 벗겨 쓰는 일회용 접시", top:"요즘 살림 고수들이", big:"도마를 안 꺼내는 이유",
@@ -181,6 +193,13 @@ const ITEMS = [
   { no:35, title:"FizzMint 방수 미니 백팩", top:"390g · 아이패드 수납 · 방수 원단", big:"1만 원대 미니 백팩",
     name:"FizzMint 방수 미니 백팩", sub:"",
     img:"img/35.jpg", link:"https://link.coupang.com/a/jDkzW5STGC", show:false },
+  { no:36, title:"러닝 룩 한 벌 (네 가지)", top:"123g 조끼 · 슬림 집업 · 쿨링 레깅스 · 러닝화", big:"전부 6만 원대",
+    name:"러닝 조끼 · 슬림 집업 · 쿨링 레깅스 · 러닝화", sub:"",
+    img:"img/36.jpg", link:"https://link.coupang.com/a/jEvExJiY2u", show:true,
+    links:[ {label:"러닝 조끼", price:"8,900원", url:"https://link.coupang.com/a/jEvBpxj4cC"},
+            {label:"슬림 집업", price:"15,800원", url:"https://link.coupang.com/a/jEvB7VdkLQ"},
+            {label:"쿨링 레깅스", price:"6,900원", url:"https://link.coupang.com/a/jEvHGzqC0O"},
+            {label:"러닝화", price:"33,210원", url:"https://link.coupang.com/a/jEvExJiY2u"} ] },
 ];
 /* ▲▲ 여기까지 ▲▲ */
 
